@@ -1,0 +1,9 @@
+[project]
+name = "release-risk-copilot"
+version = "0.1.0"
+description = "Agentic release-risk analysis prototype for UiPath AgentHack Track 3"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,1 @@
+TC-CHECKOUT-002: Coupon rejection assertion failed because selector :contains('Coupon rejected') did not match visible text.

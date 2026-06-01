@@ -1,0 +1,47 @@
+[
+  {
+    "id": "TC-CHECKOUT-001",
+    "name": "Payment retry does not create a duplicate charge",
+    "area": "checkout",
+    "criticality": 5,
+    "selectors": ["[data-testid=pay-now]", "[data-testid=payment-status]"],
+    "covered_requirements": ["REQ-001"],
+    "last_status": "passed"
+  },
+  {
+    "id": "TC-CHECKOUT-002",
+    "name": "Rejected coupon explains the reason to the user",
+    "area": "checkout",
+    "criticality": 3,
+    "selectors": [".cart-row:nth-child(2) > .coupon input", ":contains('Coupon rejected')"],
+    "covered_requirements": ["REQ-002"],
+    "last_status": "failed"
+  },
+  {
+    "id": "TC-IDENTITY-001",
+    "name": "Session refresh preserves active cart",
+    "area": "identity",
+    "criticality": 4,
+    "selectors": ["[data-testid=user-menu]", "[data-testid=cart-count]"],
+    "covered_requirements": ["REQ-003"],
+    "last_status": "passed"
+  },
+  {
+    "id": "TC-NOTIFY-001",
+    "name": "Receipt email is gated by successful payment capture",
+    "area": "notification",
+    "criticality": 5,
+    "selectors": ["[data-testid=receipt-status]"],
+    "covered_requirements": ["REQ-004"],
+    "last_status": "passed"
+  },
+  {
+    "id": "TC-EVIDENCE-001",
+    "name": "Release-risk report is attached to approval packet",
+    "area": "test-cloud",
+    "criticality": 4,
+    "selectors": ["[data-testid=approval-evidence]"],
+    "covered_requirements": ["REQ-005"],
+    "last_status": "passed"
+  }
+]

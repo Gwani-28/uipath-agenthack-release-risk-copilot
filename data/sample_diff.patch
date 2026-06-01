@@ -1,0 +1,32 @@
+diff --git a/services/checkout/payment_retry.py b/services/checkout/payment_retry.py
+index 2a582ab..e881f21 100644
+--- a/services/checkout/payment_retry.py
++++ b/services/checkout/payment_retry.py
+@@ -12,6 +12,13 @@ def capture_payment(order, gateway):
+-    return gateway.capture(order.total)
++    result = gateway.capture(order.total)
++    if result.timeout:
++        order.mark_pending_review("payment retry timeout")
++        return retry_capture(order, gateway)
++    if result.approved:
++        order.mark_paid(result.transaction_id)
++    return result
+diff --git a/tests/ui/checkout.spec.ts b/tests/ui/checkout.spec.ts
+index 11c1aa2..fe40a90 100644
+--- a/tests/ui/checkout.spec.ts
++++ b/tests/ui/checkout.spec.ts
+@@ -21,7 +21,9 @@ test("coupon rejection is visible", async ({ page }) => {
+-  await page.locator(".cart-row:nth-child(2) > .coupon input").fill("BADCODE")
++  await page.locator(".cart-row:nth-child(2) > .coupon input").fill("BADCODE")
++  await page.locator("[data-testid=apply-coupon]").click()
++  await expect(page.locator(":contains('Coupon rejected')")).toBeVisible()
+ })
+diff --git a/services/notifications/receipt.py b/services/notifications/receipt.py
+index 64a0b11..9a0ab92 100644
+--- a/services/notifications/receipt.py
++++ b/services/notifications/receipt.py
+@@ -4,4 +4,6 @@ def send_receipt(order):
+-    mailer.send(order.email, "Receipt", render_receipt(order))
++    if order.payment_status == "paid":
++        mailer.send(order.email, "Receipt", render_receipt(order))
++    audit.log("receipt_gate_checked", order.id)
