@@ -43,6 +43,13 @@ The report includes:
 - `human_approval_queue`: items requiring reviewer approval
 - `uipath_next_steps`: how to connect the prototype to UiPath Labs
 
+## Submission Assets
+
+- [Presentation deck](docs/agentic-release-risk-copilot.pptx)
+- [Deck notes](docs/presentation_deck.md)
+- [Architecture](docs/architecture.md)
+- [Demo report snapshot](docs/demo_report_snapshot.md)
+
 ## Repository Layout
 
 ```text
